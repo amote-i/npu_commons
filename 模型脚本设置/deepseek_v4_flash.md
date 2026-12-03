@@ -11,7 +11,16 @@ MODEL_PATH=/path/to/DeepSeek-V4-Flash-w8a8-mtp
 source /usr/local/Ascend/ascend-toolkit/set_env.sh
 source /usr/local/Ascend/nnal/atb/set_env.sh
 
+export INF_NAN_MODE_FORCE_DISABLE=1
 export SGLANG_DSV4_FP4_EXPERTS=False
+export SGLANG_OPT_USE_FUSED_HASH_TOPK=False
+export SGLANG_OPT_FUSE_WQA_WKV=0
+export SGLANG_OPT_FP8_WO_A_GEMM=0
+export SGLANG_OPT_BF16_FP32_GEMM_ALGO=torch
+export SGLANG_OPT_DEEPGEMM_HC_PRENORM=False
+export SGLANG_OPT_USE_TILELANG_MHC_PRE=False
+export SGLANG_OPT_USE_TILELANG_MHC_POST=False
+export SGLANG_NPU_USE_MULTI_STREAM=1
 
 python3 -m sglang.launch_server \
     --model-path "$MODEL_PATH" \
