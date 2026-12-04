@@ -80,11 +80,6 @@ export SGLANG_NPU_USE_SCATTER_PA_KV_CACHE=1
 export SGLANG_SET_CPU_AFFINITY=1
 export STREAMS_PER_DEVICE=32
 
-# Prefill and decode share one process and one DeepEP EP group: normal
-# dispatch serves prefill batches, low-latency dispatch serves decode
-# batches. DEEPEP_HYBRID_DEPLOYMENT selects the isolated window layout for
-# this mixed use, and the single HCCL buffer must cover both paths, so it
-# uses the larger prefill-side value.
 export DEEPEP_HYBRID_DEPLOYMENT=1
 export DEEPEP_HCCL_BUFFSIZE=2500
 export DEEPEP_NORMAL_COMBINE_ENABLE_LONG_SEQ=0
@@ -98,12 +93,12 @@ python3 -m sglang.launch_server \
     --attention-backend ascend \
     --device npu \
     --tp-size 8 \
-    --chunked-prefill-size 16384 \
-    --max-running-requests 32 \
-    --mem-fraction-static 0.85 \
-    --max-total-tokens 800000 \
+    --chunked-prefill-size 8192 \
+    --max-running-requests 8 \
+    --mem-fraction-static 0.905 \
+    --max-total-tokens 600000 \
     --swa-full-tokens-ratio 0.3 \
-    --cuda-graph-bs-decode 1 2 4 8 12 16 20 24 28 32 \
+    --cuda-graph-bs-decode 1 2 4 6 8 \
     --moe-a2a-backend deepep \
     --deepep-mode auto
 ```
