@@ -1,62 +1,18 @@
-# 具体措施
-
-## 1. NPU cookbook不兼容社区，使用一套单独的规范进行维护
-
-社区的Cookbook界面不统一，NPU强行融合会遇到兼容性问题，最好的办法是NPU单独维护。【现象可以确认，但是解决办法不一定支持】
-
-cookbook -> 模型。这一步无所谓，模型指的是具体模型还是模型系列也无所谓，具体在cookbook页面内进行区分。
-
-cookbook内部形态：
-
-设备 -> 模型变体 -> 用户需求场景 -> 部署形态 -> PD混布 -> 混布脚本
-                                             -> PD分离 -> Prefill
-                                                       -> Decode
-                                                       -> Router
-
-设备：A3/A5
-模型变体：大多数模型，模型变体都仅包含量化，但是部分模型包含具体型号，例如deepseekv4，Qwen3等
-用户需求场景：基线/低时延/高吞吐
-部署形态：单机混布，PD分离，多机混布
-
-## 2. 模型出口的内容
-
-1. 版本新模型，跟随版本走。
-2. 已有稳定版本的模型，需要有最新稳定版本和主线版本两条路径。
-3. 已冻结模型，仅保留最后一个稳定版本场景
-
-cookbook：修改成本高，推荐每个模型仅保留最多一个版本。
-模型教程：Base场景，如果稳定版本和主线版本各自维护，则一般场景下可能要涉及稳定/主线，A3/A5四种场景
-最佳时间：低时延/高吞吐，稳定/主线，A3/A5，最多可能有8种场景。
-
-## 3. 脚本的维护范围和途径
-
-1. 测试的用例种仅维护最新的脚本。
-2. 稳定/冻结的脚本需要有一个明确的出口时机，需要明确文档中的稳定/冻结脚本是和测试的哪个时间点的用例是对齐的。
-3. 从文档的需求来说，一般需要至少Base/低时延/高吞吐三种场景的脚本。
-  - Base: 定义就是最小启动脚本，优先单机混布，可以是多机混布，不推荐PD分离。
-  - 低时延/高吞吐：无固定要求，以实际场景为准，可能是单机混布/多机混布/PD分离中的任何形态。
-  - 平衡【待定，或者说只有一个脚本的时候就算平衡】
-
-## 4. 三本模型文档的定位
-
-1. 部署教程，主要入口以及最小启动场景
-2. 最佳实践，拷贝即用的最佳实践
-3. cookbook，内容上是上边两个的综合体，以及更加符合社区形态和领导要求的形态
-
-## 5. 文档每日看护
-
-SKILL + Agent + 定时任务 + 独立的审计仓库
-
-- SKILL与Agent作为看护的手段，SKILL需要一段时间的优化。
-- 定时任务，可以用作确认节奏，但是定时任务不一定可靠。当出现连续修改时，如果以定时任务启动的节点作为基线，可能会冲突。
-- 审计仓库，作用就是每次审计后保存日志。
-
-## 6. 优化模型特性表
-
-文档规划中就已经覆盖了
-
-# 待定的内容
-
-1. 版本窗口，什么时候可以更新文档中的特性。
-2. 蓝区额外保存一张Excel来维护模型的具体状态
-3. 该如何维护特性开关
+| 序号 | 合入日期 | 仓库 | PR号 | PR链接 | 类型 | 新增行 | 删除行 | 文件数 | Commits | PR原标题 | 关键内容/意义 | 备注/关联PR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-04-21 | sgl-project/sglang | #23238 | https://github.com/sgl-project/sglang/pull/23238 | 文档 | 104 | 0 | 2 | 4 | [NPU] [DOC] Quick start doc for Ascend NPU | 新增 Ascend NPU 快速开始（Quick Start）文档，补齐入门路径 |  |
+| 2 | 2026-04-25 | sgl-project/sglang | #23564 | https://github.com/sgl-project/sglang/pull/23564 | 文档 | 323 | 0 | 2 | 4 | [NPU] [DOC] Update supported models and features of npu | 更新 Ascend NPU 支持模型与特性矩阵，后续持续高频维护 |  |
+| 3 | 2026-05-14 | sgl-project/sglang | #25114 | https://github.com/sgl-project/sglang/pull/25114 | 文档 | 1060 | 0 | 3 | 6 | [NPU] [DOC] add performance testing and optimization docs for npu | 新增 NPU 性能测试与优化文档，补齐性能调优板块 |  |
+| 4 | 2026-06-22 | sgl-project/sglang | #27893 | https://github.com/sgl-project/sglang/pull/27893 | 文档 | 2984 | 8438 | 34 | 60 | [NPU] [DOC] Create deployment tutorials for mainstream models on Ascend NPU | 创建主流模型 Ascend NPU 部署教程（34 个文件、60 commits），年度最大规模 PR |  |
+| 5 | 2026-07-31 | sgl-project/sglang | #32857 | https://github.com/sgl-project/sglang/pull/32857 | 文档 | 563 | 341 | 56 | 6 | [NPU][DOC] Restructure ascend-npus docs into layered navigation | 将 ascend-npus 文档重构为分层导航结构（56 个文件） |  |
+| 6 | 2026-09-15 | sgl-project/sglang | #39389 | https://github.com/sgl-project/sglang/pull/39389 | 文档 | 759 | 759 | 66 | 2 | [NPU] [DOC] Rename NPU hardware to Ascend A2/A3 Series product | 全站 NPU 硬件命名统一为 Ascend A2/A3 Series（66 个文件，年度涉及文件最多） |  |
+| 7 | 2026-09-21 | sgl-project/sglang | #40575 | https://github.com/sgl-project/sglang/pull/40575 | 文档 | 311 | 84 | 5 | 3 | [NPU] [DOC] Add kimi k3 cookbook for 950PR/DT Series | 新增 950PR/DT 系列 Kimi-K3 Cookbook，覆盖新硬件系列 |  |
+| 8 | 2026-11-13 | sgl-project/sglang | #50231 | https://github.com/sgl-project/sglang/pull/50231 | 文档 | 820 | 650 | 22 | 18 | [Doc] [NPU] docs: restructure the Ascend parameter tuning guide and align its dependents | 重构 Ascend 参数调优指南，并同步所有关联页面（22 个文件、18 commits） |  |
+| 9 | 2026-11-25 | sgl-project/sglang | #52567 | https://github.com/sgl-project/sglang/pull/52567 | 文档 | 406 | 223 | 33 | 6 | [Doc] [NPU] docs: upgrade the supported CANN version to 9.2.0 | 将 NPU 支持版本升级至 CANN 9.2.0（33 个文件） |  |
+| 10 | 2026-12-03 | sgl-project/sglang | #54615 | https://github.com/sgl-project/sglang/pull/54615 | 文档 | 2279 | 642 | 16 | 5 | [Doc] [NPU] docs: refresh best practices on npu | 集中刷新 NPU 最佳实践文档，覆盖多模型部署实践 |  |
+| 11 | 2026-01-09 | sgl-project/sglang | #16769 | https://github.com/sgl-project/sglang/pull/16769 | 代码 | 7 | 1 | 1 | 1 | fix bge embedding accuracy | 修复 BGE embedding 精度问题 | 改动文件：python/sglang/srt/models/bert.py |
+| 12 | 2026-04-07 | sgl-project/sglang | #21295 | https://github.com/sgl-project/sglang/pull/21295 | 代码 | 3 | 1 | 1 | 3 | fix qwen2_5_math_rm_72b | 修复 qwen2_5_math_rm_72b 模型问题 | 改动文件：python/sglang/srt/models/qwen2.py；同步 Ascend/sglang#159 |
+| 13 | 2026-07-08 | sgl-project/sglang | #29834 | https://github.com/sgl-project/sglang/pull/29834 | 代码 | 75 | 1 | 2 | 3 | Fix scheduler crash on prefill-unreachable decode abort | 修复 prefill 不可达时 decode abort 导致的调度器崩溃，并新增 2 个单测用例（测试代码 +64 行） | 改动文件：decode.py、test_decode_queue_cleanup.py |
+| 14 | 2026-07-17 | sgl-project/sglang | #31306 | https://github.com/sgl-project/sglang/pull/31306 | 代码 | 0 | 1 | 1 | 1 | [PD] Fix send_multipart blocking after prefill failure | 修复 prefill 失败后 send_multipart 阻塞问题（PD 分离） | 改动文件：disaggregation/common/conn.py；同步 #31025 |
+| 15 | 2026-10-21 | sgl-project/sglang | #43039 | https://github.com/sgl-project/sglang/pull/43039 | 代码 | 6 | 0 | 1 | 4 | [Fix] [NPU] pre_warm_nccl: init npu backend before the parallel runtime touches a device | 修复 pre_warm_nccl 中 NPU 后端初始化时序问题 | 改动文件：distributed/bootstrap.py；同步 Ascend/sglang#1313 |
+| 16 | 2026-11-17 | sgl-project/sglang | #50470 | https://github.com/sgl-project/sglang/pull/50470 | 代码 | 6 | 2 | 1 | 2 | [Fix] multimodal: Match CUDA tensors by device type for cuda-only gpu_tensors_blake3 kernel | 修复多模态缓存 gpu_tensors_blake3 的 CUDA Tensor 设备类型匹配问题 | 改动文件：multimodal/cache/digest.py |
